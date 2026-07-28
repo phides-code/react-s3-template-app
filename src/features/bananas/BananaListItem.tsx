@@ -30,7 +30,9 @@ const BananaListItem = ({ banana }: { banana: Banana }) => {
 
     return (
         <li>
-            <Link to={`/${banana.id}`}> {banana.content}</Link>
+            <Link to={`/${banana.id}`}>
+                {banana.variety} ({banana.rating})
+            </Link>
             <button disabled={disableDeleteButton} onClick={handleDelete}>
                 Delete
             </button>

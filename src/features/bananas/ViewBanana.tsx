@@ -10,7 +10,8 @@ const ViewBanana = () => {
     const { bananaId } = useParams<{ bananaId: string }>();
 
     const [editMode, setEditMode] = useState(false);
-    const [updatedContent, setUpdatedContent] = useState('');
+    const [updatedVariety, setUpdatedVariety] = useState('');
+    const [updatedRating, setUpdatedRating] = useState('');
     const [showSuccess, setShowSuccess] = useState(false);
 
     const {
@@ -25,11 +26,11 @@ const ViewBanana = () => {
     const { isFetching: isGetFetching, refetch: refetchGet } =
         useGetBananasQuery();
 
-    const handleOnChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        setUpdatedContent(e.target.value);
-    };
-
     const handleEdit = () => {
+        if (data?.data) {
+            setUpdatedVariety(data.data.variety);
+            setUpdatedRating(String(data.data.rating));
+        }
         setEditMode(true);
     };
 
@@ -44,12 +45,13 @@ const ViewBanana = () => {
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        console.log('Updating Banana:', updatedContent);
+        console.log('Updating Banana:', updatedVariety, updatedRating);
 
         try {
             const putResult = await putBanana({
                 id: bananaId as string,
-                content: updatedContent,
+                variety: updatedVariety,
+                rating: Number(updatedRating),
             }).unwrap();
 
             if (putResult.errorMessage) {
@@ -75,9 +77,12 @@ const ViewBanana = () => {
         return <div>Banana not found.</div>;
     }
 
-    const contentUnchanged = banana.content === updatedContent;
+    const unchanged =
+        banana.variety === updatedVariety &&
+        banana.rating === Number(updatedRating);
     const isLoading = isPutLoading || isQueryFetching || isGetFetching;
-    const submitDisabled = isLoading || contentUnchanged || !updatedContent;
+    const submitDisabled =
+        isLoading || unchanged || !updatedVariety || updatedRating === '';
     const cancelDisabled = isLoading;
 
     return (
@@ -89,16 +94,34 @@ const ViewBanana = () => {
             {editMode ? (
                 <div>
                     <form onSubmit={handleSubmit}>
-                        <label htmlFor='bananaContent'>Content:</label>
-                        <input
-                            type='text'
-                            id='bananaContent'
-                            name='bananaContent'
-                            defaultValue={banana.content}
-                            required
-                            onChange={handleOnChange}
-                            disabled={isLoading}
-                        />
+                        <div>
+                            <label htmlFor='variety'>Variety:</label>
+                            <input
+                                type='text'
+                                id='variety'
+                                name='variety'
+                                value={updatedVariety}
+                                required
+                                onChange={(e) => {
+                                    setUpdatedVariety(e.target.value);
+                                }}
+                                disabled={isLoading}
+                            />
+                        </div>
+                        <div>
+                            <label htmlFor='rating'>Rating:</label>
+                            <input
+                                type='number'
+                                id='rating'
+                                name='rating'
+                                value={updatedRating}
+                                required
+                                onChange={(e) => {
+                                    setUpdatedRating(e.target.value);
+                                }}
+                                disabled={isLoading}
+                            />
+                        </div>
                         <button type='submit' disabled={submitDisabled}>
                             Update Banana
                         </button>
@@ -116,7 +139,8 @@ const ViewBanana = () => {
                 </div>
             ) : (
                 <div>
-                    <p>Content: {banana.content}</p>
+                    <p>Variety: {banana.variety}</p>
+                    <p>Rating: {banana.rating}</p>
                     <button onClick={handleEdit}>Edit</button>
                 </div>
             )}

@@ -1,5 +1,6 @@
 export interface Banana {
     id: string;
-    content: string;
+    variety: string;
+    rating: number;
     createdOn: number;
 }
