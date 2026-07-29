@@ -10,7 +10,7 @@ const ViewBanana = () => {
     const { bananaId } = useParams<{ bananaId: string }>();
 
     const [editMode, setEditMode] = useState(false);
-    const [updatedVariety, setUpdatedVariety] = useState('');
+    const [updatedDescriptor, setUpdatedDescriptor] = useState('');
     const [updatedRating, setUpdatedRating] = useState('');
     const [showSuccess, setShowSuccess] = useState(false);
 
@@ -28,7 +28,7 @@ const ViewBanana = () => {
 
     const handleEdit = () => {
         if (data?.data) {
-            setUpdatedVariety(data.data.variety);
+            setUpdatedDescriptor(data.data.descriptor);
             setUpdatedRating(String(data.data.rating));
         }
         setEditMode(true);
@@ -45,12 +45,12 @@ const ViewBanana = () => {
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        console.log('Updating Banana:', updatedVariety, updatedRating);
+        console.log('Updating Banana:', updatedDescriptor, updatedRating);
 
         try {
             const putResult = await putBanana({
                 id: bananaId as string,
-                variety: updatedVariety,
+                descriptor: updatedDescriptor,
                 rating: Number(updatedRating),
             }).unwrap();
 
@@ -78,11 +78,11 @@ const ViewBanana = () => {
     }
 
     const unchanged =
-        banana.variety === updatedVariety &&
+        banana.descriptor === updatedDescriptor &&
         banana.rating === Number(updatedRating);
     const isLoading = isPutLoading || isQueryFetching || isGetFetching;
     const submitDisabled =
-        isLoading || unchanged || !updatedVariety || updatedRating === '';
+        isLoading || unchanged || !updatedDescriptor || updatedRating === '';
     const cancelDisabled = isLoading;
 
     return (
@@ -95,15 +95,15 @@ const ViewBanana = () => {
                 <div>
                     <form onSubmit={handleSubmit}>
                         <div>
-                            <label htmlFor='variety'>Variety:</label>
+                            <label htmlFor='descriptor'>Descriptor:</label>
                             <input
                                 type='text'
-                                id='variety'
-                                name='variety'
-                                value={updatedVariety}
+                                id='descriptor'
+                                name='descriptor'
+                                value={updatedDescriptor}
                                 required
                                 onChange={(e) => {
-                                    setUpdatedVariety(e.target.value);
+                                    setUpdatedDescriptor(e.target.value);
                                 }}
                                 disabled={isLoading}
                             />
@@ -139,7 +139,7 @@ const ViewBanana = () => {
                 </div>
             ) : (
                 <div>
-                    <p>Variety: {banana.variety}</p>
+                    <p>Descriptor: {banana.descriptor}</p>
                     <p>Rating: {banana.rating}</p>
                     <button onClick={handleEdit}>Edit</button>
                 </div>

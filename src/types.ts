@@ -1,6 +1,6 @@
 export interface Banana {
     id: string;
-    variety: string;
+    descriptor: string;
     rating: number;
     createdOn: number;
 }

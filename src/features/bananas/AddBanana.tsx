@@ -10,7 +10,7 @@ const AddBanana = ({ setShowSuccess }: AddBananaProps) => {
     const navigate = useNavigate();
 
     const [newBanana, setNewBanana] = useState({
-        variety: '',
+        descriptor: '',
         rating: '',
     });
 
@@ -20,7 +20,7 @@ const AddBanana = ({ setShowSuccess }: AddBananaProps) => {
 
     const isLoading = isPostLoading || isGetFetching;
     const submitDisabled =
-        isLoading || !newBanana.variety || newBanana.rating === '';
+        isLoading || !newBanana.descriptor || newBanana.rating === '';
     const cancelDisabled = isLoading;
 
     const handleOnChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -37,7 +37,7 @@ const AddBanana = ({ setShowSuccess }: AddBananaProps) => {
 
         try {
             const postResult = await postBanana({
-                variety: newBanana.variety,
+                descriptor: newBanana.descriptor,
                 rating: Number(newBanana.rating),
             }).unwrap();
 
@@ -59,16 +59,16 @@ const AddBanana = ({ setShowSuccess }: AddBananaProps) => {
             <p>Bananas are a great source of potassium!</p>
             <form onSubmit={handleSubmit}>
                 <div>
-                    <label htmlFor='variety'>Variety:</label>
+                    <label htmlFor='descriptor'>Descriptor:</label>
                     <input
                         type='text'
-                        id='variety'
-                        name='variety'
+                        id='descriptor'
+                        name='descriptor'
                         required
-                        placeholder='Enter banana variety'
+                        placeholder='Enter banana descriptor'
                         autoFocus
                         onChange={handleOnChange}
-                        value={newBanana.variety}
+                        value={newBanana.descriptor}
                         disabled={isLoading}
                     />
                 </div>
